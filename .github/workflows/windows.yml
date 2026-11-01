@@ -40,3 +40,8 @@ jobs:
         with:
           name: BarBuddy-portable-x64
           path: BarBuddyWindows/dist/BarBuddy-portable-x64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BarBuddy-portable-arm64
+          path: BarBuddyWindows/dist/BarBuddy-portable-arm64.zip

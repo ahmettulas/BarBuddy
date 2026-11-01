@@ -62,6 +62,19 @@ wide.save(os.path.join(assets, "Wide310x150Logo.png"))
 
 sizes = [16, 20, 24, 32, 48, 64, 128, 256]
 tile(256).save(os.path.join(res, "AppIcon.ico"), sizes=[(s, s) for s in sizes])
+# macOS sürümü (Xcode AppIcon): Apple ızgarası 1024'te 824'lük karo, kenarda ~%10 boşluk.
+mac_icons = os.path.join(os.path.dirname(ROOT), "BarBuddy", "BarBuddy", "Assets.xcassets", "AppIcon.appiconset")
+if os.path.isdir(mac_icons):
+    import json
+    images = []
+    for size in [16, 32, 128, 256, 512]:
+        for scale in [1, 2]:
+            name = f"icon_{size}x{size}{'@2x' if scale == 2 else ''}.png"
+            tile(size * scale, padding=100 / 1024).save(os.path.join(mac_icons, name))
+            images.append({"filename": name, "idiom": "mac", "scale": f"{scale}x", "size": f"{size}x{size}"})
+    with open(os.path.join(mac_icons, "Contents.json"), "w") as f:
+        json.dump({"images": images, "info": {"author": "xcode", "version": 1}}, f, indent=2)
+
 # Açık görev çubuğu → koyu pati, koyu görev çubuğu → beyaz pati.
 mono(64, (32, 32, 32, 255)).save(os.path.join(res, "TrayLight.ico"), sizes=[(16, 16), (20, 20), (24, 24), (32, 32), (48, 48), (64, 64)])
 mono(64, (255, 255, 255, 255)).save(os.path.join(res, "TrayDark.ico"), sizes=[(16, 16), (20, 20), (24, 24), (32, 32), (48, 48), (64, 64)])

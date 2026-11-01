@@ -64,11 +64,14 @@ $bundle = Join-Path $dist "BarBuddy_$Version.msixbundle"
 & $makeappx.FullName bundle /d $msixDir /p $bundle /bv $Version /o
 if ($LASTEXITCODE -ne 0) { throw "makeappx bundle başarısız" }
 
-# Test için: zip'i aç, BarBuddy.exe'yi çalıştır (kurulum yok).
-$portable = Join-Path $dist "publish-x64"
-Remove-Item (Join-Path $portable "AppxManifest.xml") -ErrorAction SilentlyContinue
-Compress-Archive -Path "$portable\*" -DestinationPath (Join-Path $dist "BarBuddy-portable-x64.zip") -Force
+# Test için: zip'i aç, BarBuddy.exe'yi çalıştır (kurulum yok). ARM64:
+# Apple Silicon Mac'te sanal makinedeki Windows 11 ARM ve ARM dizüstüler.
+foreach ($arch in @("x64", "arm64")) {
+    $portable = Join-Path $dist "publish-$arch"
+    Remove-Item (Join-Path $portable "AppxManifest.xml") -ErrorAction SilentlyContinue
+    Compress-Archive -Path "$portable\*" -DestinationPath (Join-Path $dist "BarBuddy-portable-$arch.zip") -Force
+}
 
 Write-Host "Hazır:"
 Write-Host "  Store paketi : $bundle"
-Write-Host "  Test (zip)   : $(Join-Path $dist 'BarBuddy-portable-x64.zip')"
+Write-Host "  Test (zip)   : $(Join-Path $dist 'BarBuddy-portable-*.zip')"
