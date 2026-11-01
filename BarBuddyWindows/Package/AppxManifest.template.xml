@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MSIX manifest şablonu. build-msix.ps1 __...__ alanlarını doldurur.
+  Identity Name / Publisher / PublisherDisplayName Microsoft Partner Center'da
+  uygulama adı ayrıldıktan sonra "Product identity" sayfasındaki değerlerle
+  BİREBİR aynı olmalı, yoksa Store paketi reddeder.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap desktop rescap">
+
+  <Identity
+    Name="__IDENTITY_NAME__"
+    Publisher="__PUBLISHER__"
+    Version="__VERSION__"
+    ProcessorArchitecture="__ARCH__" />
+
+  <Properties>
+    <DisplayName>BarBuddy</DisplayName>
+    <PublisherDisplayName>__PUBLISHER_DISPLAY_NAME__</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="tr-TR" />
+  </Resources>
+
+  <Applications>
+    <Application Id="BarBuddy" Executable="BarBuddy.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="BarBuddy"
+        Description="Görev çubuğunda yürüyen sevimli karakter ve ekran kenarı ışığı."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- Ayarlar > Uygulamalar > Başlangıç listesinde görünür; kullanıcı açarsa
+             Windows açılışında BarBuddy de başlar. -->
+        <desktop:Extension Category="windows.startupTask" Executable="BarBuddy.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="BarBuddyStartup" Enabled="false" DisplayName="BarBuddy" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

@@ -1,0 +1,42 @@
+# BarBuddy Windows sürümünü GitHub'ın Windows makinesinde derleyip
+# Store'a yüklenecek .msixbundle ve test zip'ini "Artifacts" olarak verir.
+#
+# Partner Center değerleri: repo > Settings > Secrets and variables >
+# Actions > Variables sekmesine MSIX_IDENTITY_NAME, MSIX_PUBLISHER,
+# MSIX_PUBLISHER_DISPLAY_NAME ekleyin (bkz. BarBuddyWindows/README.md).
+
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build MSIX bundle
+        shell: pwsh
+        env:
+          MSIX_IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME }}
+          MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER }}
+          MSIX_PUBLISHER_DISPLAY_NAME: ${{ vars.MSIX_PUBLISHER_DISPLAY_NAME }}
+        # Her çalıştırmada sürüm artıyor (Store aynı sürümü ikinci kez kabul etmiyor).
+        run: ./BarBuddyWindows/build-msix.ps1 -Version "1.0.${{ github.run_number }}.0"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BarBuddy-Store-msixbundle
+          path: BarBuddyWindows/dist/*.msixbundle
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BarBuddy-portable-x64
+          path: BarBuddyWindows/dist/BarBuddy-portable-x64.zip

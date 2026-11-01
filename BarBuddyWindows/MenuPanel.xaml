@@ -1,0 +1,203 @@
+<Window x:Class="BarBuddy.MenuPanel"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BarBuddy"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" Topmost="True" ResizeMode="NoResize"
+        Width="308" SizeToContent="Height"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        Foreground="{DynamicResource ForegroundBrush}"
+        UseLayoutRounding="True">
+
+    <!-- Akordeon düzen: açılışta sadece başlıklar (ve özetleri) görünüyor,
+         aynı anda tek bölüm açılıyor — panel ekranın büyük kısmını kapatmasın. -->
+    <Border Margin="14" CornerRadius="12" BorderThickness="1"
+            Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource BorderBrush}">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="18" ShadowDepth="3" Direction="270" Opacity="0.28" />
+        </Border.Effect>
+
+        <StackPanel Margin="10">
+
+            <!-- Karakter -->
+            <Border CornerRadius="10" Background="{DynamicResource CardBrush}">
+                <StackPanel>
+                    <Grid x:Name="CharacterHeader" Background="Transparent" Margin="10" Cursor="Hand">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="26" Height="26" CornerRadius="7">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#FFA41C" Offset="0" />
+                                    <GradientStop Color="#EB7210" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Path Fill="White" Width="13" Height="13" Stretch="Uniform">
+                                <Path.Data>
+                                    <GeometryGroup>
+                                        <EllipseGeometry Center="7,10" RadiusX="3.6" RadiusY="3" />
+                                        <EllipseGeometry Center="2.1,6" RadiusX="1.4" RadiusY="1.7" />
+                                        <EllipseGeometry Center="5,2.6" RadiusX="1.4" RadiusY="1.7" />
+                                        <EllipseGeometry Center="9,2.6" RadiusX="1.4" RadiusY="1.7" />
+                                        <EllipseGeometry Center="11.9,6" RadiusX="1.4" RadiusY="1.7" />
+                                    </GeometryGroup>
+                                </Path.Data>
+                            </Path>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,4,0" VerticalAlignment="Center">
+                            <TextBlock Text="Karakter" FontWeight="SemiBold" />
+                            <TextBlock x:Name="CharacterSummary" FontSize="11.5" TextTrimming="CharacterEllipsis"
+                                       Foreground="{DynamicResource SecondaryBrush}" />
+                        </StackPanel>
+                        <CheckBox x:Name="CharacterToggle" Grid.Column="2" Style="{StaticResource Switch}"
+                                  VerticalAlignment="Center" ToolTip="Karakter" />
+                        <Path x:Name="CharacterChevron" Grid.Column="3" Margin="10,0,2,0" VerticalAlignment="Center"
+                              Data="M0,0 L4,4 L0,8" Stroke="{DynamicResource TertiaryBrush}" StrokeThickness="1.6"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                              RenderTransformOrigin="0.5,0.5">
+                            <Path.RenderTransform>
+                                <RotateTransform />
+                            </Path.RenderTransform>
+                        </Path>
+                    </Grid>
+
+                    <StackPanel x:Name="CharacterContent" Visibility="Collapsed">
+                        <Border Height="1" Margin="10,0" Background="{DynamicResource DividerBrush}" />
+                        <StackPanel x:Name="CharacterBody" Margin="10">
+                            <TextBlock x:Name="NoCharacters" Text="Characters klasöründe GIF yok"
+                                       Foreground="{DynamicResource SecondaryBrush}" Visibility="Collapsed" />
+                            <ScrollViewer x:Name="CharacterScroll" MaxHeight="150" VerticalScrollBarVisibility="Auto"
+                                          Focusable="False">
+                                <StackPanel x:Name="CharacterList" />
+                            </ScrollViewer>
+
+                            <TextBlock Text="Konum" Style="{StaticResource FieldTitle}" Margin="0,12,0,6" />
+                            <Border CornerRadius="7" Padding="2" Background="{DynamicResource TrackBrush}">
+                                <UniformGrid Columns="2">
+                                    <RadioButton x:Name="BarBottom" Content="Görev Çubuğu" GroupName="WalkBar"
+                                                 Style="{StaticResource Segment}" />
+                                    <RadioButton x:Name="BarTop" Content="Ekran Üstü" GroupName="WalkBar"
+                                                 Style="{StaticResource Segment}" />
+                                </UniformGrid>
+                            </Border>
+
+                            <TextBlock Text="Hız" Style="{StaticResource FieldTitle}" Margin="0,12,0,6" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Yavaş" Style="{StaticResource Caption}" />
+                                <Slider x:Name="WalkSpeedSlider" Grid.Column="1" Margin="8,0" Style="{StaticResource FlatSlider}" />
+                                <TextBlock Text="Hızlı" Grid.Column="2" Style="{StaticResource Caption}" />
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Kenar Işığı -->
+            <Border CornerRadius="10" Margin="0,8,0,0" Background="{DynamicResource CardBrush}">
+                <StackPanel>
+                    <Grid x:Name="GlowHeader" Background="Transparent" Margin="10" Cursor="Hand">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="26" Height="26" CornerRadius="7">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#B15CF0" Offset="0" />
+                                    <GradientStop Color="#8435D6" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Path Fill="White" Width="13" Height="13" Stretch="Uniform"
+                                  Data="M7,0 C7.5,4.5 9.5,6.5 14,7 C9.5,7.5 7.5,9.5 7,14 C6.5,9.5 4.5,7.5 0,7 C4.5,6.5 6.5,4.5 7,0 Z" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,4,0" VerticalAlignment="Center">
+                            <TextBlock Text="Kenar Işığı" FontWeight="SemiBold" />
+                            <TextBlock x:Name="GlowSummary" FontSize="11.5" TextTrimming="CharacterEllipsis"
+                                       Foreground="{DynamicResource SecondaryBrush}" />
+                        </StackPanel>
+                        <CheckBox x:Name="GlowToggle" Grid.Column="2" Style="{StaticResource Switch}"
+                                  VerticalAlignment="Center" ToolTip="Kenar Işığı" />
+                        <Path x:Name="GlowChevron" Grid.Column="3" Margin="10,0,2,0" VerticalAlignment="Center"
+                              Data="M0,0 L4,4 L0,8" Stroke="{DynamicResource TertiaryBrush}" StrokeThickness="1.6"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                              RenderTransformOrigin="0.5,0.5">
+                            <Path.RenderTransform>
+                                <RotateTransform />
+                            </Path.RenderTransform>
+                        </Path>
+                    </Grid>
+
+                    <StackPanel x:Name="GlowContent" Visibility="Collapsed">
+                        <Border Height="1" Margin="10,0" Background="{DynamicResource DividerBrush}" />
+                        <StackPanel x:Name="GlowBody" Margin="10">
+                            <TextBlock Text="Renk" Style="{StaticResource FieldTitle}" />
+                            <UniformGrid x:Name="SwatchRow" Rows="1" />
+                            <Border x:Name="PickerHost" Margin="0,8,0,0" Visibility="Collapsed" />
+
+                            <TextBlock Text="Efekt" Style="{StaticResource FieldTitle}" Margin="0,12,0,6" />
+                            <UniformGrid Rows="1" Margin="-3,0">
+                                <RadioButton x:Name="EffectFlow" Content="Kayma" GroupName="Effect" Style="{StaticResource Chip}" />
+                                <RadioButton x:Name="EffectBreathe" Content="Nefes" GroupName="Effect" Style="{StaticResource Chip}" />
+                                <RadioButton x:Name="EffectStill" Content="Statik" GroupName="Effect" Style="{StaticResource Chip}" />
+                            </UniformGrid>
+
+                            <!-- Statik efektte hareket yok, hız ayarı anlamsız. -->
+                            <StackPanel x:Name="GlowSpeedField">
+                                <TextBlock Text="Hız" Style="{StaticResource FieldTitle}" Margin="0,12,0,6" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Yavaş" Style="{StaticResource Caption}" />
+                                    <Slider x:Name="GlowSpeedSlider" Grid.Column="1" Margin="8,0" Style="{StaticResource FlatSlider}" />
+                                    <TextBlock Text="Hızlı" Grid.Column="2" Style="{StaticResource Caption}" />
+                                </Grid>
+                            </StackPanel>
+
+                            <TextBlock Text="Kalınlık" Style="{StaticResource FieldTitle}" Margin="0,12,0,6" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="İnce" Style="{StaticResource Caption}" />
+                                <!-- 0.5 adım: her değişimde şeritler yeniden kuruluyor,
+                                     sürüklerken gereksiz yere yüzlerce kez kurulmasın. -->
+                                <Slider x:Name="GlowWidthSlider" Grid.Column="1" Margin="8,0" Style="{StaticResource FlatSlider}"
+                                        TickFrequency="0.5" IsSnapToTickEnabled="True" />
+                                <TextBlock Text="Kalın" Grid.Column="2" Style="{StaticResource Caption}" />
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Grid Margin="4,8,4,0">
+                <TextBlock Text="BarBuddy" FontSize="11.5" Foreground="{DynamicResource TertiaryBrush}"
+                           VerticalAlignment="Center" />
+                <Button x:Name="QuitButton" HorizontalAlignment="Right" Style="{StaticResource Plain}" ToolTip="Çıkış">
+                    <StackPanel Orientation="Horizontal" Margin="4,2">
+                        <Path Data="M3.2,2.6 A4.2,4.2 0 1 0 8.8,2.6 M6,0.6 L6,5.4" Width="12" Height="12"
+                              Stroke="{DynamicResource ForegroundBrush}" StrokeThickness="1.4"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" />
+                        <TextBlock Text="Çıkış" FontSize="11.5" Margin="5,0,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>
