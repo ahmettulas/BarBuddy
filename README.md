@@ -27,7 +27,7 @@ Gereksinim: Windows 10 veya 11 (64-bit).
 
 Karakter menü çubuğunda (sağ üst) ikon olarak görünür.
 
-Gereksinim: macOS 26.2 veya üstü.
+Gereksinim: macOS 14 (Sonoma) veya üstü.
 
 ## Kaynak kod
 
