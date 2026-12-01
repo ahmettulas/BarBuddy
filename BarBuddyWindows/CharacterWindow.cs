@@ -130,9 +130,12 @@ sealed class CharacterWindow : Window
         switch (e.PropertyName)
         {
             case nameof(AppState.CharacterEnabled):
+                if (!appState.CharacterEnabled) StopSound();
                 SetActive(appState.CharacterEnabled);
                 break;
             case nameof(AppState.SelectedId):
+                // Önceki karakterin şarkısı yeni karakterde çalmaya devam etmesin.
+                StopSound();
                 animationTime = 0;
                 Bounce();
                 break;
@@ -274,6 +277,12 @@ sealed class CharacterWindow : Window
         };
         bounce.BeginAnimation(ScaleTransform.ScaleXProperty, animation);
         bounce.BeginAnimation(ScaleTransform.ScaleYProperty, animation);
+    }
+
+    private void StopSound()
+    {
+        audioPlayer.Stop();
+        audioPlayer.Close();
     }
 
     private void PlaySound()

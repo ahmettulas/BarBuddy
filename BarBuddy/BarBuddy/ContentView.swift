@@ -86,9 +86,12 @@ struct ContentView: View {
                     setActive(appState.characterEnabled, screenSize: geo.size)
                 }
                 .onChange(of: appState.characterEnabled) { _, enabled in
+                    if !enabled { stopSound() }
                     setActive(enabled, screenSize: geo.size)
                 }
                 .onChange(of: appState.selectedID) { _, _ in
+                    // Önceki karakterin şarkısı yeni karakterde çalmaya devam etmesin.
+                    stopSound()
                     animationTime = 0
                     bounce()
                 }
@@ -196,6 +199,11 @@ struct ContentView: View {
                 isBouncing = false
             }
         }
+    }
+
+    private func stopSound() {
+        audioPlayer?.stop()
+        audioPlayer = nil
     }
 
     private func playSound() {

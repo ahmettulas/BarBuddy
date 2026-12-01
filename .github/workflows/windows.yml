@@ -10,7 +10,12 @@ name: Windows build
 on:
   push:
     branches: [main]
+    # "v1.0.0" gibi bir etiket gönderilince portable zip'ler Releases sayfasına konur.
+    tags: ["v*"]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -45,3 +50,12 @@ jobs:
         with:
           name: BarBuddy-portable-arm64
           path: BarBuddyWindows/dist/BarBuddy-portable-arm64.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            BarBuddyWindows/dist/BarBuddy-portable-x64.zip
+            BarBuddyWindows/dist/BarBuddy-portable-arm64.zip
+          generate_release_notes: true
