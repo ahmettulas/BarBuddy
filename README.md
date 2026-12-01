@@ -18,6 +18,17 @@ Karakter sistem tepsisinde (sağ alttaki ikonlar) görünür. Sağ tık: Paneli 
 
 Gereksinim: Windows 10 veya 11 (64-bit).
 
+## Mac'e indirme
+
+1. [Releases](https://github.com/ahmettulas/BarBuddy/releases/latest) sayfasından `BarBuddy-macOS.zip`'i indir (Intel ve Apple Silicon).
+2. Zip'e çift tıkla, çıkan `BarBuddy.app`'i **Uygulamalar** klasörüne sürükle.
+3. Uygulamayı aç. "Apple doğrulayamadı" uyarısı çıkarsa **Bitti**'ye bas, sonra
+   **Sistem Ayarları → Gizlilik ve Güvenlik**'e git, en altta **Yine de Aç**'a tıkla.
+
+Karakter menü çubuğunda (sağ üst) ikon olarak görünür.
+
+Gereksinim: macOS 26.2 veya üstü.
+
 ## Kaynak kod
 
 - [`BarBuddy/`](BarBuddy/) — macOS (SwiftUI)
