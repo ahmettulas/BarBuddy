@@ -28,7 +28,7 @@ namespace BarBuddy;
 sealed class CharacterWindow : Window
 {
     private const double BottomCharacterSize = 80;
-    private const double TopCharacterSize = 32;
+    private const double TopCharacterSize = 80; // Windows'ta üstte menü çubuğu yok, alttakiyle aynı boy
     // Görev çubuğu otomatik gizliyse / yandaysa alt hizada kullanılan yükseklik.
     private const double FallbackTaskbarHeight = 48;
 
